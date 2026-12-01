@@ -1,0 +1,1340 @@
+/* ============================================================
+   FOR CHERRI — after the letter
+   The glass pill (after the supplied "liquid glass norm button"):
+   gradient glass, thin light rim, spring on hover, and the
+   inline #glass displacement filter where it is supported.
+   Below it: the island she taps, and her chat.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. The pill at the end of the letter
+   ------------------------------------------------------------ */
+
+.ending {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+}
+
+.ending__cta {
+  --cta-y: 0px;
+  position: fixed;
+  right: calc(14px + env(safe-area-inset-right));
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 198px;
+  min-height: 52px;
+  padding: 11px 18px 12px 16px;
+  border: 1px solid rgba(246, 240, 231, 0.5);
+  border-radius: 999px;
+  background:
+    linear-gradient(135deg,
+      rgba(246, 240, 231, 0.56) 0%,
+      rgba(240, 232, 218, 0.26) 50%,
+      rgba(216, 188, 145, 0.32) 100%);
+  box-shadow:
+    inset 1px -1px 0 rgba(246, 240, 231, 0.92),
+    inset -1px 1px 0 rgba(246, 240, 231, 0.72),
+    inset 0 0 1px rgba(28, 37, 53, 0.28),
+    0 18px 32px -22px rgba(58, 40, 42, 0.72),
+    0 2px 10px -6px rgba(28, 37, 53, 0.34);
+  -webkit-backdrop-filter: blur(10px) saturate(122%);
+  backdrop-filter: blur(10px) saturate(122%);
+  color: var(--ink-strong);
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1.34;
+  text-align: left;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, calc(var(--cta-y) + 16px), 0) scale(0.96);
+  transition:
+    opacity 480ms var(--ease-soft),
+    transform 760ms cubic-bezier(0.175, 0.885, 0.32, 1.5),
+    box-shadow 340ms var(--ease-out),
+    border-color 340ms ease,
+    visibility 0s linear 480ms;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.ending__cta.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, var(--cta-y), 0);
+  transition-delay: 0s;
+}
+
+.ending__cta:active {
+  transform: translate3d(0, var(--cta-y), 0) scale(0.965);
+  transition-duration: 120ms;
+}
+
+.ending__cta:focus-visible {
+  outline: 2px solid var(--ink-strong);
+  outline-offset: 4px;
+}
+
+.ending__dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rose);
+  box-shadow: 0 0 0 0 rgba(197, 143, 154, 0.5);
+  animation: ctaPulse 2.8s ease-out infinite;
+}
+
+@keyframes ctaPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(197, 143, 154, 0.4);
+  }
+  60% {
+    box-shadow: 0 0 0 7px rgba(197, 143, 154, 0);
+  }
+}
+
+.ending__label {
+  position: relative;
+  z-index: 1;
+}
+
+/* refraction, where the browser really supports it */
+.glass-svg .ending__cta {
+  -webkit-backdrop-filter: url(#glass) blur(2px);
+  backdrop-filter: url(#glass) blur(2px);
+}
+
+@media (hover: hover) {
+  .ending__cta.is-visible:hover {
+    transform: translate3d(0, calc(var(--cta-y) - 2px), 0) scale(1.04);
+    border-color: rgba(246, 240, 231, 0.72);
+    box-shadow:
+      inset 1px -1px 0 rgba(246, 240, 231, 1),
+      inset -1px 1px 0 rgba(246, 240, 231, 0.82),
+      inset 0 0 1px rgba(28, 37, 53, 0.3),
+      0 24px 38px -22px rgba(58, 40, 42, 0.78),
+      0 4px 14px -6px rgba(28, 37, 53, 0.36);
+  }
+}
+
+/* room at the end of the paper for the pill on narrow screens */
+@media (max-width: 899px) {
+  body[data-state="open"] .letter__inner {
+    padding-bottom: calc(104px + env(safe-area-inset-bottom));
+  }
+}
+
+/* desktop: the pill sits on the page's right margin */
+@media (min-width: 900px) {
+  .ending__cta {
+    --cta-y: -50%;
+    top: 50%;
+    bottom: auto;
+    right: clamp(20px, 3.2vw, 54px);
+    max-width: 208px;
+    padding: 13px 20px 14px 18px;
+  }
+}
+
+/* ------------------------------------------------------------
+   2. The island
+   ------------------------------------------------------------ */
+
+.island {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding-top: max(8px, env(safe-area-inset-top));
+  pointer-events: none;
+}
+
+.island__shell {
+  position: relative;
+  width: 152px;
+  height: 42px;
+  border-radius: 999px;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #101521;
+  color: var(--paper-hi);
+  pointer-events: none;
+  box-shadow:
+    0 24px 46px -28px rgba(16, 21, 33, 0.9),
+    0 3px 12px -6px rgba(16, 21, 33, 0.55),
+    inset 0 1px 0 rgba(246, 240, 231, 0.14);
+  transition:
+    width 600ms cubic-bezier(0.2, 1.12, 0.32, 1),
+    height 600ms cubic-bezier(0.2, 1.12, 0.32, 1),
+    border-radius 600ms cubic-bezier(0.2, 1.12, 0.32, 1),
+    background-color 520ms ease,
+    box-shadow 520ms ease,
+    transform 620ms cubic-bezier(0.16, 1.04, 0.3, 1.1),
+    opacity 320ms ease;
+}
+
+.island[data-phase="hidden"] .island__shell {
+  opacity: 0;
+  transform: translate3d(0, calc(-100% - 26px), 0) scale(0.9);
+  transition-duration: 300ms, 300ms, 300ms, 300ms, 300ms, 400ms, 240ms;
+}
+
+.island[data-phase="compact"] .island__shell {
+  opacity: 1;
+  transform: none;
+}
+
+.island[data-phase="note"] .island__shell {
+  width: min(88vw, 356px);
+  height: 80px;
+  border-radius: 40px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* the chat and the page behind it take the whole screen ------ */
+.island[data-phase="chat"],
+.island[data-phase="forgive"] {
+  gap: 0;
+  padding-top: 0;
+}
+
+.island[data-phase="chat"] .island__shell,
+.island[data-phase="forgive"] .island__shell {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background-color: #f6f0e7;
+  pointer-events: auto;
+  box-shadow: none;
+}
+
+.island[data-phase="chat"] .island__hint,
+.island[data-phase="forgive"] .island__hint {
+  display: none;
+}
+
+/* compact pill: just her name, like the collapsed island */
+.island__compact {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.island[data-phase="compact"] .island__compact {
+  opacity: 1;
+  transition-delay: 160ms;
+}
+
+.island__heart {
+  width: 14px;
+  height: 14px;
+  fill: var(--rose);
+}
+
+.island__compact-text {
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(246, 240, 231, 0.84);
+}
+
+/* the expanded notification */
+.island__note {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 16px 0 14px;
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 260ms ease,
+    transform 440ms var(--ease-out);
+}
+
+.island[data-phase="note"] .island__note {
+  opacity: 1;
+  transform: none;
+  transition-delay: 180ms, 120ms;
+}
+
+.island__avatar {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.28rem;
+  line-height: 1;
+  color: #101521;
+  background: linear-gradient(150deg, #e6cdbf, #c58f9a);
+  box-shadow:
+    inset 0 1px 0 rgba(246, 240, 231, 0.55),
+    0 2px 6px rgba(16, 21, 33, 0.35);
+}
+
+.island__note-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.island__note-name {
+  font-family: var(--sans);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(246, 240, 231, 0.6);
+}
+
+.island__note-msg {
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  color: #f6f0e7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 240ms ease;
+}
+
+.island__note-time {
+  margin-left: auto;
+  flex: 0 0 auto;
+  font-family: var(--sans);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(246, 240, 231, 0.46);
+}
+
+.island__tap {
+  position: absolute;
+  inset: 0;
+  display: none;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.island[data-phase="note"] .island__tap {
+  display: block;
+}
+
+.island__tap:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px rgba(246, 240, 231, 0.7);
+}
+
+@media (hover: hover) {
+  .island[data-phase="note"] .island__shell:hover {
+    transform: translate3d(0, 1px, 0) scale(1.014);
+  }
+
+  .island[data-phase="note"] .island__shell:hover .island__note-msg {
+    color: #fbf6ec;
+  }
+}
+
+/* the "tap" nudge under the island */
+.island__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 6px 12px 6px 10px;
+  border: 1px solid rgba(28, 37, 53, 0.1);
+  border-radius: 999px;
+  background: rgba(246, 240, 231, 0.88);
+  box-shadow: 0 12px 22px -20px rgba(58, 40, 42, 0.9);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translate3d(0, -6px, 0);
+  transition:
+    opacity 300ms ease,
+    transform 440ms var(--ease-out);
+}
+
+.island[data-phase="note"] .island__hint {
+  opacity: 1;
+  transform: none;
+  transition-delay: 680ms, 680ms;
+}
+
+.island__hint-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--rose);
+  animation: hintBlink 1.9s ease-in-out infinite;
+}
+
+@keyframes hintBlink {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* ------------------------------------------------------------
+   3. The chat
+   ------------------------------------------------------------ */
+
+.chat {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  color: var(--ink);
+  background: linear-gradient(180deg, #f8f3ea 0%, #f2eadc 62%, #eee4d4 100%);
+  transition: opacity 260ms ease;
+}
+
+/* no visibility here: clipping, opacity, inert and pointer-events
+   keep the chat out of the way, so it stays focusable the moment
+   it opens instead of waiting on a transition */
+.island[data-phase="chat"] .chat {
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 140ms;
+}
+
+.chat__head {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  border-bottom: 1px solid rgba(28, 37, 53, 0.1);
+  background: rgba(246, 240, 231, 0.74);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.chat__head-inner {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  max-width: 680px;
+  padding: calc(8px + env(safe-area-inset-top)) 14px 8px 6px;
+}
+
+/* the nudge under the header: back, once you have heard it --- */
+
+.chat__hint {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  margin: 0;
+  padding: 9px 14px 10px;
+  border-bottom: 1px solid rgba(28, 37, 53, 0.07);
+  background: rgba(246, 240, 231, 0.5);
+  font-family: var(--sans);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.chat__hint-arrow {
+  font-size: 0.92rem;
+  line-height: 1;
+  letter-spacing: 0;
+  text-indent: 0;
+  color: var(--rose);
+}
+
+.chat__avatar {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: #f6f0e7;
+  background: linear-gradient(150deg, #c58f9a, #a8707d);
+  box-shadow: inset 0 1px 0 rgba(246, 240, 231, 0.4);
+}
+
+.chat__who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.chat__name {
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ink-strong);
+}
+
+.chat__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.chat__state::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--rose);
+}
+
+/* the small back button, shared by the chat and the page behind it */
+
+.ui-back {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 220ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ui-back svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+  .ui-back:hover {
+    background: rgba(28, 37, 53, 0.07);
+  }
+}
+
+.ui-back:active {
+  background: rgba(28, 37, 53, 0.12);
+}
+
+.ui-back:focus-visible {
+  outline: 2px solid var(--ink-strong);
+  outline-offset: 2px;
+}
+
+.chat__log {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 680px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 16px calc(18px + env(safe-area-inset-bottom));
+  scrollbar-width: thin;
+  scrollbar-color: rgba(28, 37, 53, 0.18) transparent;
+}
+
+.chat__log::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat__log::-webkit-scrollbar-thumb {
+  border-radius: 6px;
+  background: rgba(28, 37, 53, 0.18);
+}
+
+.chat__log:focus-visible {
+  outline: 2px solid rgba(28, 37, 53, 0.35);
+  outline-offset: -4px;
+}
+
+.chat__day {
+  align-self: center;
+  margin: 2px 0 6px;
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.msg {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 82%;
+}
+
+.msg--in {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.msg--out {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.msg__bubble {
+  margin: 0;
+  padding: 10px 13px;
+  border-radius: 18px;
+  font-family: var(--sans);
+  font-size: clamp(0.8rem, 3.3vw, 0.86rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.msg--in .msg__bubble {
+  border: 1px solid rgba(28, 37, 53, 0.07);
+  border-bottom-left-radius: 7px;
+  background: #fbf6ec;
+  color: var(--ink-strong);
+  box-shadow: 0 1px 2px rgba(28, 37, 53, 0.04);
+}
+
+.msg--out .msg__bubble {
+  border-bottom-right-radius: 7px;
+  background: linear-gradient(160deg, #26314a, #101521);
+  color: #f6f0e7;
+}
+
+.msg__time {
+  padding-inline: 4px;
+  font-size: 0.54rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* the voice note --------------------------------------------- */
+
+.voice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(254px, 78vw);
+  padding: 10px 12px;
+  border: 1px solid rgba(28, 37, 53, 0.08);
+  border-radius: 18px 18px 18px 7px;
+  background: #fbf6ec;
+  box-shadow: 0 1px 2px rgba(28, 37, 53, 0.04);
+}
+
+.voice__play {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #2b364b, #101521);
+  color: #f6f0e7;
+  cursor: pointer;
+  transition: transform 220ms var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.voice__play:active {
+  transform: scale(0.94);
+}
+
+.voice__play:focus-visible {
+  outline: 2px solid var(--ink-strong);
+  outline-offset: 2px;
+}
+
+.voice__tri {
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border-style: solid;
+  border-width: 6.5px 0 6.5px 10.5px;
+  border-color: transparent transparent transparent #f6f0e7;
+}
+
+.voice__pause {
+  display: none;
+  gap: 3px;
+}
+
+.voice__pause i {
+  display: block;
+  width: 3px;
+  height: 13px;
+  border-radius: 1px;
+  background: #f6f0e7;
+}
+
+.voice[data-playing="true"] .voice__tri {
+  display: none;
+}
+
+.voice[data-playing="true"] .voice__pause {
+  display: flex;
+}
+
+.voice__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.voice__wave {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 26px;
+}
+
+.voice__wave i {
+  flex: 1 1 0;
+  height: var(--h, 40%);
+  min-height: 3px;
+  border-radius: 2px;
+  background: rgba(28, 37, 53, 0.2);
+  transition: background-color 200ms ease;
+}
+
+.voice__wave i.is-lit {
+  background: #1c2535;
+}
+
+.voice[data-playing="true"] .voice__wave i {
+  animation: voiceWave 900ms ease-in-out infinite alternate;
+  animation-delay: calc(var(--i, 0) * -50ms);
+}
+
+@keyframes voiceWave {
+  from {
+    transform: scaleY(0.68);
+  }
+  to {
+    transform: scaleY(1.08);
+  }
+}
+
+.voice__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--sans);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.voice__hint {
+  color: rgba(28, 37, 53, 0.36);
+}
+
+.voice__audio {
+  display: none;
+}
+
+.voice.is-unavailable .voice__play {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.voice.is-unavailable .voice__hint {
+  color: var(--ink-faint);
+}
+
+.island[data-phase="chat"] .msg {
+  animation: msgIn 460ms cubic-bezier(0.22, 0.68, 0.18, 1) both;
+}
+
+.island[data-phase="chat"] .msg:nth-of-type(2) {
+  animation-delay: 90ms;
+}
+
+.island[data-phase="chat"] .msg:nth-of-type(3) {
+  animation-delay: 170ms;
+}
+
+.island[data-phase="chat"] .msg:nth-of-type(4) {
+  animation-delay: 250ms;
+}
+
+.island[data-phase="chat"] .msg:nth-of-type(5) {
+  animation-delay: 330ms;
+}
+
+@keyframes msgIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   4. The page behind the chat's back button
+   ------------------------------------------------------------ */
+
+.forgive {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  color: var(--ink);
+  background:
+    radial-gradient(120% 68% at 50% 0%, #f9f4ec 0%, rgba(249, 244, 236, 0) 62%),
+    linear-gradient(180deg, #f8f3ea 0%, #f2eadc 58%, #eee4d4 100%);
+  transition: opacity 260ms ease;
+}
+
+.island[data-phase="forgive"] .forgive {
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 140ms;
+}
+
+.forgive__head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: calc(8px + env(safe-area-inset-top)) 14px 8px 6px;
+}
+
+.forgive__from {
+  margin: 0;
+  padding-left: 2px;
+  font-family: var(--sans);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.forgive__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 10px 20px calc(30px + env(safe-area-inset-bottom));
+}
+
+.forgive__inner {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.forgive__title {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.65rem, 7vw, 2.15rem);
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  color: var(--ink-strong);
+  text-wrap: balance;
+}
+
+.forgive__copy {
+  max-width: 30ch;
+  margin: 0 auto 26px;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.forgive__btn {
+  display: flex;
+  width: min(100%, 302px);
+  min-height: 58px;
+  margin: 0 auto;
+  padding: 15px 22px 16px;
+}
+
+.forgive__btn .glass__text {
+  font-size: clamp(0.82rem, 3.4vw, 0.92rem);
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  text-indent: 0;
+  text-transform: none;
+}
+
+.forgive__btn::before,
+.forgive__btn::after,
+.forgive__btn .glass__edge {
+  border-radius: inherit;
+}
+
+.forgive__btn[data-press="true"] {
+  animation: forgivePress 460ms cubic-bezier(0.2, 1.1, 0.3, 1);
+}
+
+@keyframes forgivePress {
+  0% {
+    transform: scale(0.955);
+  }
+  52% {
+    transform: scale(1.035);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.forgive__btn:disabled {
+  cursor: default;
+  opacity: 0.92;
+}
+
+.forgive__meter {
+  width: min(100%, 302px);
+  margin: 26px auto 0;
+}
+
+.forgive__track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(28, 37, 53, 0.09);
+  box-shadow:
+    inset 0 1px 2px rgba(28, 37, 53, 0.18),
+    0 1px 0 rgba(246, 240, 231, 0.9);
+}
+
+.forgive__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #d8bc91 0%, #c58f9a 64%, #a8707d 100%);
+  box-shadow: 0 0 12px rgba(197, 143, 154, 0.5);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 620ms cubic-bezier(0.2, 1.1, 0.3, 1);
+}
+
+.forgive__meter-label {
+  margin: 9px 0 0;
+  font-family: var(--sans);
+  font-size: 0.53rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* the shower of hearts and fire ------------------------------ */
+
+.forgive__shower {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.spark {
+  position: absolute;
+  top: var(--y, 50%);
+  left: var(--x, 50%);
+  width: var(--s, 12px);
+  height: var(--s, 12px);
+  margin: calc(var(--s, 12px) / -2) 0 0 calc(var(--s, 12px) / -2);
+  background: var(--c, #c58f9a);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: spray var(--dur, 2000ms) cubic-bezier(0.16, 0.7, 0.38, 1) var(--delay, 0ms) forwards;
+}
+
+.spark--heart {
+  -webkit-mask: var(--heart-shape) center / contain no-repeat;
+  mask: var(--heart-shape) center / contain no-repeat;
+}
+
+.spark--fire {
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 58%, #f8eedb 0%, var(--c, #d8bc91) 42%, rgba(197, 143, 154, 0) 74%);
+  mix-blend-mode: screen;
+}
+
+@keyframes spray {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.25) rotate(0deg);
+  }
+  14% {
+    opacity: 1;
+  }
+  58% {
+    opacity: var(--o, 0.92);
+    transform: translate3d(calc(var(--tx) * 0.74), calc(var(--ty) * 0.5 - var(--lift, 46px)), 0)
+      scale(1) rotate(calc(var(--rot) * 0.65));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx), var(--ty), 0) scale(0.72) rotate(var(--rot));
+  }
+}
+
+/* ------------------------------------------------------------
+   5. The little letter that opens itself
+   ------------------------------------------------------------ */
+
+.note {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(20px, env(safe-area-inset-top)) 18px max(20px, env(safe-area-inset-bottom));
+  background: rgba(16, 21, 33, 0.34);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 340ms ease;
+}
+
+.note.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.note__card {
+  position: relative;
+  width: min(100%, 336px);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 26px 22px 20px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #fbf6ec 0%, #f4ecdf 100%);
+  box-shadow:
+    0 30px 62px -26px rgba(16, 21, 33, 0.66),
+    0 2px 8px -2px rgba(16, 21, 33, 0.28);
+  perspective: 900px;
+  transform: translate3d(0, 18px, 0) rotate(-1.4deg) scale(0.94);
+  transition: transform 620ms cubic-bezier(0.2, 1.06, 0.3, 1);
+}
+
+.note.is-open .note__card {
+  transform: translate3d(0, 0, 0) rotate(-0.9deg) scale(1);
+}
+
+.note__card:focus-visible {
+  outline: 2px solid var(--ink-strong);
+  outline-offset: 4px;
+}
+
+.note__sheet {
+  position: relative;
+  z-index: 1;
+}
+
+.note__text {
+  min-height: 8.4em;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(0.98rem, 4.3vw, 1.1rem);
+  line-height: 1.52;
+  color: var(--ink-strong);
+  text-wrap: pretty;
+}
+
+.note__caret {
+  display: inline-block;
+  width: 1px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.14em;
+  background: var(--rose);
+  animation: caretBlink 1.1s steps(1) infinite;
+}
+
+.note.is-typed .note__caret {
+  display: none;
+}
+
+.note__flap {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #f8f2e8 0%, #efe6d6 100%);
+  box-shadow: inset 0 -1px 0 rgba(28, 37, 53, 0.12);
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transition: transform 780ms cubic-bezier(0.38, 0.02, 0.26, 1);
+}
+
+.note.is-open .note__flap {
+  transform: rotateX(-118deg);
+  transition-delay: 380ms;
+}
+
+.note__seal {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.06rem;
+  line-height: 1;
+  color: #f6f0e7;
+  background: linear-gradient(150deg, #c58f9a, #a8707d);
+  box-shadow:
+    inset 0 1px 0 rgba(246, 240, 231, 0.5),
+    0 2px 6px rgba(16, 21, 33, 0.26);
+  transition: opacity 240ms ease;
+}
+
+.note.is-open .note__seal {
+  opacity: 0;
+}
+
+.note__return {
+  display: block;
+  margin: 20px auto 0;
+  padding: 10px 20px;
+  border: 1px solid rgba(28, 37, 53, 0.16);
+  border-radius: 999px;
+  background: rgba(246, 240, 231, 0.72);
+  color: var(--ink-strong);
+  font-family: var(--sans);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 6px, 0);
+  transition:
+    opacity 320ms ease,
+    transform 440ms var(--ease-out),
+    visibility 0s linear 320ms;
+}
+
+.note.is-done .note__return {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.note__return:focus-visible {
+  outline: 2px solid var(--ink-strong);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------
+   6. Screens
+   ------------------------------------------------------------ */
+
+@media (min-width: 640px) {
+  .island[data-phase="note"] .island__shell {
+    height: 84px;
+  }
+
+  .island__note-msg {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .island__note-msg {
+    font-size: 0.78rem;
+  }
+
+  .island__note-time {
+    display: none;
+  }
+}
+
+@media (max-height: 560px) {
+  .forgive__scroll {
+    justify-content: flex-start;
+    padding-top: 4px;
+  }
+
+  .forgive__title {
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+  }
+
+  .forgive__copy {
+    margin-bottom: 16px;
+  }
+
+  .forgive__meter {
+    margin-top: 16px;
+  }
+
+  .note__card {
+    padding: 20px 18px 16px;
+  }
+
+  .note__text {
+    min-height: 6.4em;
+  }
+}
+
+@media (max-height: 460px) and (orientation: landscape) {
+  .island__hint {
+    display: none;
+  }
+
+  .chat__head-inner {
+    padding-block: calc(4px + env(safe-area-inset-top)) 4px;
+  }
+
+  .forgive__scroll {
+    padding-block: 0 14px;
+  }
+
+  .note__card {
+    width: min(100%, 460px);
+  }
+
+  .note__text {
+    min-height: 4.6em;
+  }
+}
+
+/* ------------------------------------------------------------
+   7. Reduced motion
+   ------------------------------------------------------------ */
+
+[data-motion="reduced"] .ending__cta,
+[data-motion="reduced"] .island__shell,
+[data-motion="reduced"] .island__note,
+[data-motion="reduced"] .island__compact,
+[data-motion="reduced"] .island__hint,
+[data-motion="reduced"] .chat,
+[data-motion="reduced"] .msg,
+[data-motion="reduced"] .voice__wave i,
+[data-motion="reduced"] .forgive,
+[data-motion="reduced"] .forgive__fill,
+[data-motion="reduced"] .forgive__btn,
+[data-motion="reduced"] .note,
+[data-motion="reduced"] .note__card,
+[data-motion="reduced"] .note__flap,
+[data-motion="reduced"] .note__return {
+  transition-duration: 1ms !important;
+  transition-delay: 0ms !important;
+  animation: none !important;
+}
+
+[data-motion="reduced"] .spark {
+  display: none !important;
+}
+
+[data-motion="reduced"] .note__caret {
+  display: none !important;
+}

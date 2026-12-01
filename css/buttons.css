@@ -1,0 +1,242 @@
+/* ============================================================
+   FOR CHERRI — liquid-glass buttons
+   After the supplied "liquid glass enter and exit button":
+   double hairline, blurred rim, inner ring, dark icon disc.
+   Refraction uses the inline #glass filter (local displacement
+   map); browsers without url() backdrop-filter keep the glass
+   gradient and blur.
+   ============================================================ */
+
+.glass {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  width: min(100%, 272px);
+  min-height: 60px;
+  padding: 0 9px 0 26px;
+  border: 1px solid rgba(28, 37, 53, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+  cursor: pointer;
+  color: var(--ink-strong);
+  text-align: center;
+  background:
+    linear-gradient(152deg,
+      rgba(246, 240, 231, 0.66) 0%,
+      rgba(240, 232, 218, 0.34) 46%,
+      rgba(216, 188, 145, 0.26) 100%);
+  box-shadow:
+    inset 2px -2px 1px -1px rgba(246, 240, 231, 0.95),
+    inset -2px 2px 1px -1px rgba(246, 240, 231, 0.95),
+    inset 0 0 2px rgba(28, 37, 53, 0.22),
+    0 14px 26px -18px rgba(58, 40, 42, 0.7),
+    0 3px 9px -6px rgba(28, 37, 53, 0.34);
+  -webkit-backdrop-filter: blur(9px) saturate(118%);
+  backdrop-filter: blur(9px) saturate(118%);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    transform 300ms var(--ease-out),
+    box-shadow 320ms var(--ease-out),
+    border-color 320ms ease,
+    opacity 520ms var(--ease-soft),
+    visibility 0s linear 0s;
+  will-change: transform;
+}
+
+/* the blurred rim and inner ring from the reference button --- */
+
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  z-index: 0;
+  border: 1px solid rgba(28, 37, 53, 0.16);
+  border-radius: inherit;
+  filter: blur(5px);
+  pointer-events: none;
+}
+
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: 3;
+  border-radius: inherit;
+  filter: blur(6px);
+  pointer-events: none;
+  opacity: 0.85;
+  background: linear-gradient(45deg,
+    rgba(246, 240, 231, 0.9) 0%,
+    rgba(246, 240, 231, 0) 26%,
+    rgba(246, 240, 231, 0) 74%,
+    rgba(216, 188, 145, 0.7) 100%);
+}
+
+.glass__edge {
+  position: absolute;
+  inset: 4px;
+  z-index: 1;
+  border: 1px solid rgba(246, 240, 231, 0.5);
+  border-radius: inherit;
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.glass__text {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: clamp(0.8rem, 3.3vw, 0.9rem);
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  line-height: 1.1;
+  color: var(--ink-strong);
+  text-shadow: 0 1px 0 rgba(246, 240, 231, 0.6);
+}
+
+/* the dark disc with the chevron, as in the reference --------- */
+
+.glass__arrow {
+  position: relative;
+  z-index: 4;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(168deg, #1c2535 0%, #101521 100%);
+  box-shadow:
+    0 1px 0 rgba(246, 240, 231, 0.2) inset,
+    0 2px 6px rgba(16, 21, 33, 0.3);
+  transition: transform 320ms var(--ease-out);
+}
+
+.glass__chev {
+  width: 13px;
+  height: 13px;
+  fill: var(--paper-hi);
+  transform: translateX(1px);
+}
+
+/* moving highlight -------------------------------------------- */
+
+.glass__sheen {
+  position: absolute;
+  inset: -40% -10%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(104deg,
+    rgba(246, 240, 231, 0) 30%,
+    rgba(246, 240, 231, 0.55) 44%,
+    rgba(216, 188, 145, 0.3) 50%,
+    rgba(246, 240, 231, 0) 62%);
+  transform: translate3d(var(--sheen-x, -34%), 0, 0);
+  transition: transform 700ms var(--ease-out);
+  mix-blend-mode: soft-light;
+  opacity: 0.9;
+}
+
+@media (hover: hover) {
+  .glass:hover {
+    transform: translateY(-2px);
+    border-color: rgba(28, 37, 53, 0.2);
+    box-shadow:
+      inset 2px -2px 1px -1px rgba(246, 240, 231, 1),
+      inset -2px 2px 1px -1px rgba(246, 240, 231, 1),
+      inset 0 0 2px rgba(28, 37, 53, 0.26),
+      0 20px 32px -20px rgba(58, 40, 42, 0.78),
+      0 4px 14px -6px rgba(28, 37, 53, 0.32);
+  }
+
+  .glass:hover .glass__sheen {
+    transform: translate3d(var(--sheen-x, 34%), 0, 0);
+  }
+
+  .glass:hover .glass__arrow {
+    transform: translateX(2px);
+  }
+}
+
+.glass:active {
+  transform: scale(0.968);
+  transition-duration: 120ms;
+}
+
+.glass:focus-visible {
+  outline: 2px solid var(--ink-strong);
+  outline-offset: 5px;
+}
+
+/* the wide ENTER pill ---------------------------------------- */
+
+.glass--enter {
+  width: min(100%, 326px);
+  min-height: 64px;
+  padding: 12px 28px 13px;
+}
+
+.glass--enter .glass__text {
+  gap: 3px;
+}
+
+.enter__label {
+  font-size: clamp(0.85rem, 3.5vw, 0.95rem);
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  line-height: 1.1;
+  color: var(--ink-strong);
+}
+
+.enter__sub {
+  font-size: clamp(0.5rem, 2.1vw, 0.56rem);
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-indent: 0.26em;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+/* waiting for the typewriter to finish ----------------------- */
+
+.glass.is-waiting {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 10px, 0);
+  pointer-events: none;
+  transition:
+    opacity 520ms var(--ease-soft),
+    transform 520ms var(--ease-soft),
+    visibility 0s linear 520ms;
+}
+
+/* Refraction, only where the browser really supports it ------ */
+
+.glass-svg .glass {
+  -webkit-backdrop-filter: url(#glass) blur(2px);
+  backdrop-filter: url(#glass) blur(2px);
+}
+
+/* Reduced motion keeps the material, drops the movement ------ */
+
+[data-motion="reduced"] .glass,
+[data-motion="reduced"] .glass__sheen,
+[data-motion="reduced"] .glass__arrow {
+  transition-duration: 120ms;
+  transition-delay: 0ms;
+}
+
+[data-motion="reduced"] .glass__sheen {
+  opacity: 0.4;
+}
+

@@ -1,0 +1,338 @@
+/* ============================================================
+   FOR CHERRI — foundation: fonts, colour, paper, app shell
+   ============================================================ */
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url("../assets/fonts/cormorant-garamond-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../assets/fonts/cormorant-garamond-italic-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../assets/fonts/manrope-latin.woff2") format("woff2");
+}
+
+:root {
+  --paper-hi: #f6f0e7;
+  --paper: #f0e8da;
+  --fold: #d8cdbd;
+  --fold-deep: #cfc1af;
+
+  --ink: #1c2535;
+  --ink-strong: #171f30;
+  --ink-deep: #101521;
+  --ink-soft: rgba(28, 37, 53, 0.66);
+  --ink-faint: rgba(28, 37, 53, 0.44);
+
+  --champagne: #d8bc91;
+  --rose: #c58f9a;
+
+  --hairline: rgba(28, 37, 53, 0.12);
+  --lift: rgba(58, 40, 42, 0.34);
+
+  --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --sans: "Manrope", -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 0.68, 0.18, 1);
+  --ease-soft: cubic-bezier(0.4, 0.06, 0.2, 1);
+  --spring: linear(
+    0 0%, 0.32 14%, 0.68 28%, 0.92 42%, 1.05 56%,
+    1.03 68%, 0.995 82%, 1 100%
+  );
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--paper-hi);
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-x: clip;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--paper-hi);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------------------------------------
+   Paper: the watercolour background, softened where text sits
+   ------------------------------------------------------------ */
+
+.paper {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--paper-hi);
+  background-image: url("../assets/background/download.jpg");
+  background-size: cover;
+  background-position: 50% 46%;
+  background-repeat: no-repeat;
+}
+
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(74% 54% at 50% 44%, rgba(246, 240, 231, 0.62), rgba(246, 240, 231, 0) 74%),
+    linear-gradient(180deg,
+      rgba(246, 240, 231, 0.4) 0%,
+      rgba(246, 240, 231, 0.06) 34%,
+      rgba(246, 240, 231, 0.18) 70%,
+      rgba(246, 240, 231, 0.55) 100%);
+}
+
+.paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.9;
+  background:
+    radial-gradient(56% 40% at 102% 0%, rgba(197, 143, 154, 0.16), rgba(197, 143, 154, 0) 72%),
+    radial-gradient(62% 46% at -4% 102%, rgba(197, 143, 154, 0.18), rgba(197, 143, 154, 0) 70%);
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: url("../assets/textures/grain.png");
+  background-size: 128px 128px;
+  background-repeat: repeat;
+}
+
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(96% 66% at 50% 42%, #f7f1e7 0%, #f1e9db 52%, #e7dccc 100%);
+  transition: opacity 1200ms cubic-bezier(0.34, 0.02, 0.24, 1) 1500ms;
+}
+
+.veil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../assets/textures/grain.png");
+  background-size: 128px 128px;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+}
+
+body[data-state="opening"] .veil,
+body[data-state="open"] .veil {
+  opacity: 0.86;
+}
+
+/* ------------------------------------------------------------
+   App shell
+   ------------------------------------------------------------ */
+
+.app {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: 100%;
+  max-width: 620px;
+  min-height: 100svh;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding-top: calc(15px + env(safe-area-inset-top));
+  padding-bottom: calc(13px + env(safe-area-inset-bottom));
+  padding-inline: clamp(18px, 5.4vw, 44px);
+}
+
+.masthead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: clamp(2px, 1vh, 10px);
+  transition: opacity 900ms var(--ease-soft) 700ms;
+}
+
+.wordmark {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1rem, 4.1vw, 1.2rem);
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  line-height: 1.1;
+  color: var(--ink-strong);
+}
+
+.kicker {
+  margin: 0.55em 0 0;
+  font-family: var(--sans);
+  font-size: clamp(0.58rem, 2.4vw, 0.66rem);
+  font-weight: 500;
+  letter-spacing: 0.36em;
+  text-indent: 0.36em;
+  color: var(--ink-faint);
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(9px, 1.6vh, 14px);
+  padding-bottom: clamp(2px, 0.6vh, 6px);
+  transition: opacity 900ms var(--ease-soft) 700ms;
+}
+
+/* the little heart at the foot of the page, beating ---------- */
+
+.foot__heart {
+  display: block;
+  width: clamp(17px, 4.4vw, 21px);
+  height: clamp(16px, 4.2vw, 20px);
+  background: var(--rose);
+  -webkit-mask: var(--heart-shape) center / contain no-repeat;
+  mask: var(--heart-shape) center / contain no-repeat;
+  transform-origin: center;
+  animation: footBeat 1900ms ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes footBeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.24);
+  }
+  24% {
+    transform: scale(1.02);
+  }
+  36% {
+    transform: scale(1.15);
+  }
+  60% {
+    transform: scale(1);
+  }
+}
+
+/* ------------------------------------------------------------
+   Opening: the interface recedes, the letter takes the light
+   ------------------------------------------------------------ */
+
+body[data-state="opening"] .masthead,
+body[data-state="opening"] .foot,
+body[data-state="opening"] .copy,
+body[data-state="opening"] .enter {
+  opacity: 0;
+}
+
+body[data-state="opening"] .enter {
+  pointer-events: none;
+}
+
+body[data-state="open"] .masthead,
+body[data-state="open"] .foot,
+body[data-state="open"] .copy,
+body[data-state="open"] .enter {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------
+   Focus
+   ------------------------------------------------------------ */
+
+:focus-visible {
+  outline: 2px solid var(--ink-strong);
+  outline-offset: 4px;
+}
+
+/* ------------------------------------------------------------
+   Motion preferences
+   ------------------------------------------------------------ */
+
+[data-motion="reduced"] .glow,
+[data-motion="reduced"] .envelope,
+[data-motion="reduced"] .env__sheen,
+[data-motion="reduced"] .paper::after,
+[data-motion="reduced"] .heart {
+  animation: none !important;
+}
+
+[data-motion="reduced"] .heart {
+  display: none !important;
+}
+
+[data-motion="reduced"] .veil {
+  transition-duration: 420ms;
+  transition-delay: 300ms;
+}

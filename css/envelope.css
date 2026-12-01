@@ -1,0 +1,449 @@
+/* ============================================================
+   FOR CHERRI — the ivory envelope
+   Built from separate paper panels in a 3D stack.
+   ============================================================ */
+
+.env-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding-block: clamp(6px, 1.6vh, 18px) clamp(14px, 2.4vh, 26px);
+  perspective: 1150px;
+  perspective-origin: 50% 34%;
+}
+
+.glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(132%, 500px);
+  aspect-ratio: 1.05;
+  transform: translate(-50%, -52%);
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 46%,
+    rgba(197, 143, 154, 0.26),
+    rgba(216, 188, 145, 0.18) 42%,
+    rgba(216, 188, 145, 0) 70%);
+  filter: blur(18px);
+  animation: ambience 11s ease-in-out infinite;
+  transition: opacity 900ms var(--ease-soft), transform 1200ms var(--ease-soft);
+}
+
+@keyframes ambience {
+  0%, 100% { opacity: 0.8; transform: translate(-50%, -52%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -54%) scale(1.04); }
+}
+
+/* ------------------------------------------------------------
+   Envelope body
+   ------------------------------------------------------------ */
+
+.envelope {
+  --w: min(78vw, 312px);
+  position: relative;
+  z-index: 1;
+  width: var(--w);
+  height: calc(var(--w) / 1.55);
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  animation: envFloat 9s ease-in-out infinite;
+  transition: transform 900ms var(--ease-soft) 80ms;
+  will-change: transform;
+}
+
+@keyframes envFloat {
+  0%, 100% { transform: translate3d(0, -2px, 0); }
+  50% { transform: translate3d(0, 4px, 0); }
+}
+
+.envelope:focus-visible {
+  outline: 2px solid var(--ink-strong);
+  outline-offset: 14px;
+  border-radius: 8px;
+}
+
+/* press feedback uses the individual `scale` property so it does not
+   fight the float animation, which owns `transform` */
+.envelope:active {
+  scale: 0.988;
+  transition: scale 160ms ease;
+}
+
+.env {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translate3d(0, 0, 0);
+  transition: transform 950ms var(--ease-soft) 60ms;
+}
+
+.env__shadow {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: -11%;
+  height: 18%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%,
+    rgba(58, 40, 42, 0.4),
+    rgba(58, 40, 42, 0.14) 48%,
+    rgba(58, 40, 42, 0) 74%);
+  filter: blur(10px);
+  transform: translateZ(-40px);
+  transition: opacity 900ms var(--ease-soft), transform 900ms var(--ease-soft);
+}
+
+/* back panel ------------------------------------------------- */
+
+.env__back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 3px;
+  transform: translateZ(-2px);
+  background:
+    linear-gradient(180deg, rgba(74, 58, 44, 0.2) 0%, rgba(74, 58, 44, 0.04) 22%, rgba(74, 58, 44, 0) 42%),
+    linear-gradient(170deg, #e7dbca 0%, #ddd0bd 48%, #cfc1af 100%);
+  box-shadow:
+    0 1px 0 rgba(246, 240, 231, 0.5) inset,
+    0 0 0 1px rgba(28, 37, 53, 0.06),
+    0 18px 34px -22px rgba(58, 40, 42, 0.55);
+}
+
+/* the blank ivory sheet inside ------------------------------- */
+
+.env__letter {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 9%;
+  z-index: 2;
+  height: 76%;
+  border-radius: 2px;
+  background:
+    radial-gradient(120% 80% at 30% 0%, rgba(255, 252, 245, 0.85), rgba(255, 252, 245, 0) 60%),
+    linear-gradient(178deg, #f6f0e7 0%, #f2eadc 60%, #ece2d1 100%);
+  box-shadow:
+    0 -1px 0 rgba(255, 252, 246, 0.9) inset,
+    0 -3px 8px rgba(74, 58, 44, 0.12),
+    0 2px 6px rgba(74, 58, 44, 0.1);
+  transform: translateZ(0.4px) translateY(0);
+  transition: transform 900ms cubic-bezier(0.24, 0.72, 0.2, 1) 1180ms;
+  will-change: transform;
+}
+
+.env__letter-face {
+  position: absolute;
+  inset: 9% 11%;
+  border: 1px solid rgba(197, 143, 154, 0.2);
+  border-radius: 1px;
+  box-shadow: 0 0 0 1px rgba(216, 188, 145, 0.08) inset;
+}
+
+/* pocket folds ----------------------------------------------- */
+
+.env__pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  transform-style: preserve-3d;
+  transform: translateZ(1px);
+}
+
+.env__fold {
+  position: absolute;
+  inset: 0;
+}
+
+.env__fold--left {
+  clip-path: polygon(0 0, 54% 50%, 0 100%);
+  background: linear-gradient(96deg, #d6c9b6 0%, #e5dac8 46%, #f0e8da 100%);
+}
+
+.env__fold--right {
+  clip-path: polygon(100% 0, 46% 50%, 100% 100%);
+  background: linear-gradient(264deg, #d6c9b6 0%, #e5dac8 46%, #f0e8da 100%);
+}
+
+.env__fold--bottom {
+  clip-path: polygon(0 100%, 50% 43%, 100% 100%);
+  background:
+    linear-gradient(180deg, rgba(207, 193, 175, 0.9) 0%, rgba(216, 205, 189, 0) 30%),
+    linear-gradient(190deg, #efe7da 0%, #f3ece0 44%, #e6dbca 100%);
+  filter: drop-shadow(0 -1px 2px rgba(74, 58, 44, 0.22));
+}
+
+/* top flap --------------------------------------------------- */
+
+/* shadow the flap drops onto the pocket, kept separate so the
+   flap itself can stay a clean 3D plane */
+.env__flap-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  clip-path: polygon(0 0, 50% 64%, 100% 0);
+  transform: translateZ(2px);
+  background: linear-gradient(180deg,
+    rgba(58, 45, 34, 0.26) 0%,
+    rgba(58, 45, 34, 0.09) 52%,
+    rgba(58, 45, 34, 0) 76%);
+  opacity: 1;
+  transition: opacity 700ms var(--ease-soft) 120ms;
+  pointer-events: none;
+}
+
+.env__flap {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  transform-origin: 50% 0%;
+  transform: translateZ(3px) rotateX(0deg);
+  transform-style: preserve-3d;
+  clip-path: polygon(0 0, 50% 61%, 100% 0);
+  /* back of the flap (visible once it turns past edge-on) */
+  background:
+    linear-gradient(184deg, #d3c6b2 0%, #dfd4c1 55%, #e9dfcf 100%);
+  transition: transform 1000ms cubic-bezier(0.42, 0.02, 0.18, 1) 640ms;
+  will-change: transform;
+}
+
+.env__flap-front {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(178deg, #f7f1e8 0%, #f1e9db 52%, #e2d7c5 100%);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* wax seal --------------------------------------------------- */
+
+.env__seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 8;
+  width: 23%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) translateZ(6px);
+  transform-style: preserve-3d;
+}
+
+.env__seal-half {
+  position: absolute;
+  inset: 0;
+  transition:
+    transform 900ms cubic-bezier(0.32, 0.7, 0.28, 1) 320ms,
+    opacity 760ms ease 320ms;
+  will-change: transform, opacity;
+}
+
+.env__seal-half--left {
+  clip-path: polygon(0 0, 49% 0, 53% 13%, 46% 27%, 54% 41%, 47% 56%, 52% 71%, 46% 85%, 50% 100%, 0 100%);
+}
+
+.env__seal-half--right {
+  clip-path: polygon(49% 0, 100% 0, 100% 100%, 50% 100%, 46% 85%, 52% 71%, 47% 56%, 54% 41%, 46% 27%, 53% 13%);
+}
+
+.env__seal-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: calc(var(--w, 312px) * 0.095);
+  line-height: 1;
+  color: rgba(94, 66, 56, 0.52);
+  text-indent: 0.02em;
+  text-shadow: 0 1px 0 rgba(246, 240, 231, 0.4), 0 -1px 0 rgba(74, 48, 40, 0.25);
+  background:
+    radial-gradient(circle at 32% 24%, rgba(246, 240, 231, 0.55), rgba(246, 240, 231, 0) 40%),
+    radial-gradient(circle at 66% 78%, rgba(74, 48, 40, 0.42), rgba(74, 48, 40, 0) 56%),
+    conic-gradient(from 210deg at 50% 50%, #c9a277 0deg, #d8bc91 74deg, #c58f9a 168deg, #b4867f 246deg, #d2b18a 318deg, #c9a277 360deg);
+  box-shadow:
+    0 0 0 1px rgba(120, 86, 66, 0.16) inset,
+    0 0 9px rgba(74, 48, 40, 0.4) inset,
+    0 2px 2px rgba(246, 240, 231, 0.34) inset,
+    0 4px 7px rgba(40, 28, 22, 0.34);
+}
+
+/* soft moving light across the paper ------------------------- */
+
+.env__sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  border-radius: 3px;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  background: linear-gradient(118deg,
+    rgba(255, 252, 246, 0) 12%,
+    rgba(255, 252, 246, 0.5) 32%,
+    rgba(255, 252, 246, 0) 50%);
+  background-size: 260% 100%;
+  background-position: 118% 0;
+  animation: sheen 12s ease-in-out infinite;
+}
+
+@keyframes sheen {
+  0%, 62% { background-position: 118% 0; }
+  88%, 100% { background-position: -18% 0; }
+}
+
+/* ------------------------------------------------------------
+   Copy beside the envelope
+   ------------------------------------------------------------ */
+
+.envelope__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(13px, 2.4vh, 28px);
+  width: 100%;
+  transition: opacity 900ms var(--ease-soft) 900ms;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: opacity 900ms var(--ease-soft) 900ms;
+}
+
+.copy__heading {
+  margin: 0;
+  max-width: 17ch;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 6.1vw, 2.3rem);
+  line-height: 1.13;
+  letter-spacing: 0.004em;
+  color: var(--ink-strong);
+  text-wrap: balance;
+}
+
+.copy__sub {
+  margin: 0.62em 0 0;
+  font-size: clamp(0.76rem, 3.15vw, 0.86rem);
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+
+/* ------------------------------------------------------------
+   Opening sequence
+   ------------------------------------------------------------ */
+
+body[data-state="opening"] .envelope,
+body[data-state="open"] .envelope {
+  animation: none;
+  transform: translate3d(0, -4px, 0) scale(1.038);
+  cursor: default;
+}
+
+body[data-state="opening"] .env,
+body[data-state="open"] .env {
+  transform: translate3d(0, -2px, 0);
+}
+
+body[data-state="opening"] .glow,
+body[data-state="open"] .glow {
+  opacity: 1;
+  transform: translate(-50%, -53%) scale(1.22);
+}
+
+body[data-state="opening"] .env__shadow,
+body[data-state="open"] .env__shadow {
+  opacity: 0.72;
+  transform: translateZ(-40px) scale(0.94);
+}
+
+body[data-state="opening"] .env__flap,
+body[data-state="open"] .env__flap {
+  transform: translateZ(3px) rotateX(-166deg);
+}
+
+body[data-state="opening"] .env__flap-shade,
+body[data-state="open"] .env__flap-shade {
+  opacity: 0;
+  transition-duration: 500ms;
+  transition-delay: 240ms;
+}
+
+body[data-state="opening"] .env__seal-half--left,
+body[data-state="open"] .env__seal-half--left {
+  transform: translate3d(-16%, 9%, 2px) rotate(-11deg) scale(0.94);
+  opacity: 0;
+}
+
+body[data-state="opening"] .env__seal-half--right,
+body[data-state="open"] .env__seal-half--right {
+  transform: translate3d(17%, 7%, 2px) rotate(13deg) scale(0.94);
+  opacity: 0;
+}
+
+body[data-state="opening"] .env__letter,
+body[data-state="open"] .env__letter {
+  transform: translateZ(0.4px) translateY(-44%);
+}
+
+body[data-state="opening"] .env__sheen,
+body[data-state="open"] .env__sheen {
+  animation: none;
+  opacity: 0;
+}
+
+body[data-state="opening"] .env__flap-front,
+body[data-state="open"] .env__flap-front {
+  transition: opacity 400ms linear;
+}
+
+/* ------------------------------------------------------------
+   Simplified sequence for reduced motion
+   ------------------------------------------------------------ */
+
+[data-motion="reduced"] .env {
+  transition-duration: 260ms;
+  transition-delay: 0ms;
+}
+
+[data-motion="reduced"] .envelope {
+  transition-duration: 260ms;
+  transition-delay: 0ms;
+}
+
+[data-motion="reduced"] .env__flap {
+  transition-duration: 320ms;
+  transition-delay: 60ms;
+}
+
+[data-motion="reduced"] .env__seal-half {
+  transition-duration: 220ms;
+  transition-delay: 0ms;
+}
+
+[data-motion="reduced"] .env__letter {
+  transition-duration: 340ms;
+  transition-delay: 200ms;
+}
+
+[data-motion="reduced"] .env__letter,
+[data-motion="reduced"] .env__flap {
+  transition-timing-function: ease-out;
+}
+
+body[data-motion="reduced"] .glow {
+  transition-duration: 200ms;
+}

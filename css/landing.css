@@ -1,0 +1,260 @@
+/* ============================================================
+   FOR CHERRI — the two opening screens
+   Screen stack, sticker GIFs, apology copy, falling hearts.
+   ============================================================ */
+
+.deck {
+  position: relative;
+  min-height: 0;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 600ms var(--ease-soft),
+    transform 600ms var(--ease-soft),
+    visibility 0s linear 620ms;
+}
+
+.screen.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 780ms var(--ease-out) 90ms,
+    transform 780ms var(--ease-out) 90ms,
+    visibility 0s linear 0s;
+}
+
+.screen:focus {
+  outline: none;
+}
+
+.screen__inner {
+  width: 100%;
+  margin-block: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.4vh, 28px);
+  padding-block: clamp(4px, 1.2vh, 14px);
+  text-align: center;
+}
+
+.screen__inner--envelope {
+  gap: clamp(13px, 2.6vh, 30px);
+}
+
+/* ------------------------------------------------------------
+   The sticker GIFs
+   Their white backing is multiplied into the paper and the
+   edges are feathered, so they read as printed on the page.
+   ------------------------------------------------------------ */
+
+.gif {
+  --gif-h: clamp(128px, 25svh, 204px);
+  position: relative;
+  height: var(--gif-h);
+  width: 100%;
+  margin: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  animation: gifIn 900ms var(--ease-out) both;
+}
+
+.gif--sym {
+  --gif-h: clamp(126px, 24svh, 198px);
+}
+
+.gif--luv {
+  --gif-h: clamp(112px, 21svh, 176px);
+}
+
+.gif::before {
+  content: "";
+  position: absolute;
+  width: min(100%, 380px);
+  height: 128%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%,
+    rgba(246, 240, 231, 0.86),
+    rgba(246, 240, 231, 0.3) 52%,
+    rgba(246, 240, 231, 0) 74%);
+  filter: blur(5px);
+}
+
+.gif__img {
+  position: relative;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 82% 80% at 50% 50%, #000 60%, rgba(0, 0, 0, 0) 100%);
+  mask-image: radial-gradient(ellipse 82% 80% at 50% 50%, #000 60%, rgba(0, 0, 0, 0) 100%);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@keyframes gifIn {
+  0% { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.96); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* ------------------------------------------------------------
+   Screen one
+   ------------------------------------------------------------ */
+
+.intro__body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 2.6vh, 30px);
+}
+
+.lede {
+  margin: 0;
+  max-width: 21ch;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.42rem, 6.2vw, 1.98rem);
+  line-height: 1.26;
+  letter-spacing: 0.002em;
+  color: var(--ink-strong);
+  text-wrap: balance;
+}
+
+/* ------------------------------------------------------------
+   Screen two
+   ------------------------------------------------------------ */
+
+.sorry {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 2.6vh, 28px);
+}
+
+.sorry__copy {
+  margin: 0;
+  width: 100%;
+  max-width: 33ch;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1rem, 4.5vw, 1.22rem);
+  line-height: 1.64;
+  letter-spacing: 0.002em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.sorry__text {
+  white-space: pre-wrap;
+}
+
+.sorry__caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.94em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  border-radius: 1px;
+  background: var(--rose);
+  opacity: 0;
+}
+
+.sorry__copy.is-typing .sorry__caret {
+  opacity: 1;
+  animation: caretBlink 1.05s steps(1, end) infinite;
+}
+
+.sorry__copy.is-done .sorry__caret {
+  animation: none;
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+@keyframes caretBlink {
+  0%, 48% { opacity: 1; }
+  49%, 100% { opacity: 0; }
+}
+
+[data-motion="reduced"] .sorry__caret {
+  display: none;
+}
+
+/* ------------------------------------------------------------
+   Hearts: they drift out of the button and fall past it
+   ------------------------------------------------------------ */
+
+.hearts {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.heart {
+  --s: 14px;
+  --c: #c58f9a;
+  --x: 50vw;
+  --y: 50vh;
+  --dx: 0px;
+  --fall: 40vh;
+  --rot: 20deg;
+  --o: 0.8;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  background-color: var(--c);
+  opacity: 0;
+  translate: var(--x) var(--y);
+  -webkit-mask: var(--heart-shape) center / contain no-repeat;
+  mask: var(--heart-shape) center / contain no-repeat;
+  will-change: transform, opacity;
+  animation: heartFall var(--dur, 3200ms) cubic-bezier(0.3, 0.08, 0.42, 1) forwards;
+}
+
+:root {
+  --heart-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.4C9.5 19.6 1.6 14.3 1.6 8.6A5.9 5.9 0 0 1 12 4.7a5.9 5.9 0 0 1 10.4 3.9c0 5.7-7.9 11-10.4 12.8Z'/%3E%3C/svg%3E");
+}
+
+@keyframes heartFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) scale(0.42) rotate(0deg);
+  }
+  12% {
+    opacity: var(--o);
+    transform: translate3d(calc(var(--dx) * 0.12), 4px, 0) scale(1) rotate(calc(var(--rot) * 0.2));
+  }
+  72% {
+    opacity: var(--o);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx), var(--fall), 0) scale(0.74) rotate(var(--rot));
+  }
+}
+
